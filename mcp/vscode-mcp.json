@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "postforai-api-key",
+      "description": "PostForAI API Key (sp_test_... or sp_live_...)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "postforai": {
+      "type": "http",
+      "url": "https://postforai.com/mcp",
+      "headers": {
+        "X-API-Key": "${input:postforai-api-key}"
+      }
+    }
+  }
+}

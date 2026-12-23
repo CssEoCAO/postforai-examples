@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "postforai": {
+      "url": "https://postforai.com/mcp",
+      "headers": {
+        "X-API-Key": "${env:POSTFORAI_API_KEY}"
+      }
+    }
+  }
+}

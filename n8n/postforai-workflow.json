@@ -1,0 +1,40 @@
+{
+  "name": "PostForAI — Idempotent Multi-Platform Social Post",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://postforai.com/v1/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-API-Key", "value": "={{$env.POSTFORAI_API_KEY}}" },
+            { "name": "Idempotency-Key", "value": "=n8n-{{$execution.id}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"caption\": \"Automated post from n8n via PostForAI.\",\n  \"social_accounts\": [\"test_x:demo\", \"test_linkedin:demo\"],\n  \"scheduled_at\": \"{{$now.plus({minutes: 30}).toUTC().toISO()}}\"\n}"
+      },
+      "id": "postforai-http",
+      "name": "PostForAI Create Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "PostForAI Create Post", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false
+}
